@@ -405,6 +405,9 @@ nav button:disabled{opacity:.3}
 .seg.on{box-shadow:inset 0 0 0 1.5px var(--gold);background:#2a1f10}
 .seg:disabled{opacity:.45}
 /* oracle */
+.hl{position:relative;z-index:60;box-shadow:0 0 0 2px var(--gold-hi),0 0 22px rgba(242,214,140,.55)!important;animation:hlp 1.4s ease-in-out infinite}
+@keyframes hlp{50%{box-shadow:0 0 0 2px var(--gold-hi),0 0 6px rgba(242,214,140,.2)}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none}}
 .oracle-head{display:flex;gap:14px;align-items:center}.oracle-head .frame{width:84px;flex:none}.oracle-head h2{margin:2px 0}
 .oracle-row{width:100%;text-align:left}.oracle-row .row-main{flex:1}
 /* sheets */
@@ -1513,11 +1516,12 @@ let DQ=null;
 function talk(steps,onEnd){if(DQ)clearInterval(DQ.timer);DQ={steps:steps.slice(),i:-1,onEnd};nextStep()}
 function nextStep(){
   if(!DQ)return;DQ.i++;const st=DQ.steps[DQ.i];
-  if(!st){clearInterval(DQ.timer);const cb=DQ.onEnd;DQ=null;$('#dlg-root').innerHTML='';render();cb&&cb();return}
+  if(!st){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));clearInterval(DQ.timer);const cb=DQ.onEnd;DQ=null;$('#dlg-root').innerHTML='';render();cb&&cb();return}
   if(typeof st==='function'){const r=st();if(Array.isArray(r))DQ.steps.splice(DQ.i+1,0,...r);return nextStep()}
   drawStep(st);
 }
 function drawStep(st){
+  document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));if(st.hl){const e=document.querySelector(st.hl);if(e)e.classList.add('hl')}
   const who=st.who==='you'?{name:S.name,pt:youPt()}:st.who?{name:CHARS[st.who].name,pt:charPt(st.who)}:{name:'',pt:''};
   const text=st.text?(typeof st.text==='function'?st.text():st.text):'';
   $('#dlg-root').innerHTML=`<div class="dlg-wrap"><div class="dlg" data-act="dlgTap" role="dialog" aria-live="polite">
@@ -1544,7 +1548,10 @@ function dlgTap(){if(!DQ)return;if(DQ.typing)return finishTyping();if(DQ.cur.cho
 function dlgPick(k){if(!DQ||DQ.typing)return;const c=DQ.cur.choices[+k];if(!c||c.dis)return;sfx('tick');const r=c.fx?c.fx():null;if(Array.isArray(r))DQ.steps.splice(DQ.i+1,0,...r);save();nextStep()}
 
 function introTalk(){
+  oSeen().hello=S.day;
   talk([
+   ...ORACLE_TOUR(),
+   O('Now. Somebody\'s about to wake you up. Be nice to him. He\'s going to change your life.'),
    {who:'sal',text:m('Hey. Hey! You alive down there? You can\'t sleep behind my laundromat, kid.','Hey. Hey! You alive down there, or do I gotta call the meat wagon? You can\'t sleep behind my goddamn laundromat, kid.')},
    {who:'you',choices:[
      {t:'Who\'s asking?',fx:()=>[{who:'sal',text:'Salvatore Bruno. I ran these streets back when they were worth running. Now I fold towels.'}]},
@@ -3086,13 +3093,30 @@ function clubSched(){const e8=60/124/2;
 /* =========================================================
    DI ORACLE — the game's guide. Shows up when something new opens up.
    ========================================================= */
-const O=(t)=>({who:'oracle',text:t});
+const O=(t,hl)=>({who:'oracle',text:t,hl});
+const ORACLE_TOUR=()=>[
+ O(m('Hello, sugar. Welcome to Gutter to Crown. I\'m Di Oracle, and I\'ll be your guide.','Hello, sugar. Welcome to Gutter to Crown. I\'m Di Oracle, and I\'ll be your guide. Lord knows you need one.')),
+ O('Here\'s your story. You start with nothing in Ocean View, Norfolk. Twenty bucks and a cardboard box. You end up owning the whole city. Or in a cell. Or a ditch. That part\'s up to you.'),
+ O('Let me show you around. Up top is your money. Cash is dirty street money. Bank is clean money. You\'ll need both, and I\'ll explain why when you\'ve got some.','.purse'),
+ O('These bars are you. Health keeps you standing in a fight. Energy pays for honest work and training. Nerve pays for crimes. Heat is how hard the cops are looking at you. Keep that one low.','.gauges'),
+ O('Every job gives you XP. Fill this bar and you level up. Every level opens up bigger jobs, new places and new people.','.xp'),
+ O('These tabs are your whole world. Streets for jobs. City for taking over neighborhoods. Crew for your people. Empire for your businesses. Market to shop. You for your stats, clothes and home.','#nav'),
+ O('When you run out of energy and nerve, tap End day at the bottom of the screen. You sleep, everything refills, your businesses pay out, and Norfolk has something new to say about you in the morning.'),
+ O('Goals and missions on the Streets tab tell you what to do next. Follow them and you won\'t get lost. And whenever something new opens up, I\'ll pop back in to explain it.'),
+ O('If you forget anything, open the menu and tap "Ask Di Oracle." I never forget. That\'s kind of my whole thing.','#hud [data-act=settings]')];
 const ORACLE=[
- {k:'hello',t:'Meet Di Oracle',when:()=>S.day>=1,lines:()=>[
-   O('Well, well. Look who the cards dragged in. I\'m Di Oracle, baby. I see everything coming in this city before it gets here.'),
-   O(m('Every time something new opens up for you, I\'ll show up and tell you how it works. Free of charge. This time.','Every time something new opens up for you, I\'ll show up and tell you how it works. Free of charge. Don\'t get used to it, sugar.')),
-   O('Run jobs on the Streets tab for cash and XP. Energy refills when you sleep. Level up and the whole city opens up.'),
-   O('Forget something? Open Settings and tap "Ask Di Oracle." I never forget. That\'s kind of my whole thing.')]},
+ {k:'hello',t:'Welcome to Gutter to Crown',when:()=>S.day>=1,lines:()=>[O('Well, well. Look who the cards dragged back in. Let\'s go over it again.'),...ORACLE_TOUR().slice(1)]},
+ {k:'sleep',t:'Ending the day',when:()=>S.energy<15&&S.nerve<10,lines:()=>[
+   O('Running on empty, baby. I can see it in your face.'),
+   O('Tap End day at the bottom of the screen. You sleep, your energy, nerve and health come back, your businesses pay out, and Grapevine fills you in on what Norfolk said about you.'),
+   O('A better home helps you recover more. You can move up in the You tab when you can afford it.')]},
+ {k:'level',t:'Leveling up',when:()=>S.lvl>=2,lines:()=>[
+   O('Look at you, leveling up. I knew you would. I always know.','.xp'),
+   O('Each level gives you bigger jobs, new places and new people. Your max energy, nerve and health go up too. Keep stacking XP and the city opens up one piece at a time.')]},
+ {k:'you',t:'Stats, clothes and home',when:()=>tab==='you',lines:()=>[
+   O('This is all you, sugar. Your four stats are Strength, Smarts, Stealth and Charm.'),
+   O('Strength wins fights. Smarts cracks safes and hacks. Stealth gets you in and out quietly. Charm talks people into things. Every job leans on one of them.'),
+   O('Train them at the gym and other spots for energy. Better clothes raise your Charm, and a better home helps you recover each night.')]},
  {k:'money',t:'Dirty money and clean money',when:()=>S.dirty>=1500,lines:()=>[
    O('Mm. I see a pile of dirty cash in your future. Oh wait, it\'s in your pocket right now.'),
    O('Crime pays dirty. Dirty money buys street things: guns, bribes, gear. But banks, businesses and the good life need clean money.'),
@@ -3145,15 +3169,16 @@ const ORACLE=[
    O('But the crown is heavy, sugar. The Feds are building a case now. Watch the federal meter, keep your money clean, and don\'t let anyone flip on you.'),
    O('And some old family is going to want their city back. Stay ready.')]}];
 const oSeen=()=>S.oracle||(S.oracle={});
-let oracleT=0;
+let oracleT=0,oracleLast=0;
 function oracleCheck(){
   if(!S||settings.guide===false||$('#game').hidden)return;clearTimeout(oracleT);
   oracleT=setTimeout(()=>{
+    if(Date.now()-oracleLast<20000){oracleT=setTimeout(oracleCheck,4000);return}
     if(!S||DQ||fight||MG||CN||$('#modal-root').innerHTML||$('#game').hidden)return;
     if(!S.oracle){S.oracle={};if(S.day>3)ORACLE.forEach(x=>{if(x.k!=='hello'&&x.k!=='jail'&&x.when())S.oracle[x.k]=S.day})}
     const seen=oSeen();
     const tip=ORACLE.find(x=>!seen[x.k]&&(x.k==='jail'||!S.jail)&&x.when());if(!tip)return;
-    seen[tip.k]=S.day;save();sfx('tick');talk(tip.lines(),()=>commit());
+    seen[tip.k]=S.day;oracleLast=Date.now();save();sfx('tick');talk(tip.lines(),()=>commit());
   },650);
 }
 function oracleSheet(){
