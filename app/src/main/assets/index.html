@@ -372,6 +372,38 @@ nav button:disabled{opacity:.3}
 .daylbl{cursor:default}
 .flash.gunflash{background:radial-gradient(circle at 50% 60%,rgba(255,240,200,.55),rgba(242,214,140,.15) 40%,transparent 70%);animation:fadeout .2s forwards}
 .toggle small{font-size:12px}
+/* club */
+#club-root .club{position:fixed;inset:0;z-index:45;background:#07050a;display:flex;flex-direction:column;justify-content:flex-end}
+#club-cv{position:absolute;inset:0;width:100%;height:100%}
+.club-ui{position:relative;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(7,5,10,0),rgba(7,5,10,.88) 22%,#07050a);display:flex;flex-direction:column;gap:12px}
+.hosted .club-ui{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.club-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.club-hour{font-size:34px;line-height:1}
+.club-rep{flex:0 1 160px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:12px;color:var(--smoke)}
+.club-rep small{grid-column:1/-1;font:600 10px var(--body);letter-spacing:.16em;text-transform:uppercase}
+.club-rep .tr{height:6px;background:#1a1020;overflow:hidden}.club-rep .fl{height:100%;background:linear-gradient(90deg,#6ee0e6,var(--gold-hi))}
+.club-date{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ivory)}.club-date .mini-pt{width:30px}
+.club-msg{background:rgba(110,224,230,.1);box-shadow:inset 3px 0 0 #6ee0e6;padding:8px 12px;font-size:14px}
+.spots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.spot{text-align:left;padding:12px;background:rgba(32,20,40,.85);box-shadow:inset 0 0 0 1px rgba(110,224,230,.25);display:flex;flex-direction:column;gap:2px;min-width:0}
+.spot b{font-size:16px;color:var(--ivory)}.spot small{font-size:12px;color:var(--smoke);line-height:1.3}
+.spot:active{background:rgba(60,30,60,.9)}
+.spot.lock{opacity:.5}.spot.leave{box-shadow:inset 0 0 0 1px var(--line);background:rgba(20,14,10,.85)}
+.club-note{text-align:center}
+.dance-pad{position:relative;width:min(240px,62vw);aspect-ratio:1;margin:6px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(110,224,230,.12),rgba(7,5,10,0) 70%)}
+.dance-pad .core{width:46%;height:46%;border-radius:50%;box-shadow:inset 0 0 0 3px var(--gold-hi),0 0 30px rgba(242,214,140,.35)}
+.dance-pad .ring{position:absolute;width:46%;height:46%;border-radius:50%;box-shadow:inset 0 0 0 3px #6ee0e6;pointer-events:none}
+.dg-score{position:absolute;font:500 18px var(--mono);color:var(--ivory)}
+.dg-dots{display:flex;gap:8px;justify-content:center}
+.dg-dots i{width:12px;height:12px;transform:rotate(45deg);box-shadow:inset 0 0 0 1.5px var(--gold-lo)}
+.dg-dots i.perfect{background:var(--gold-hi);box-shadow:none}.dg-dots i.ok{background:#6ee0e6;box-shadow:none}.dg-dots i.miss{background:var(--blood);box-shadow:none}
+.nightcard{background:linear-gradient(135deg,#22122a,var(--velvet) 60%)}
+.cfg{display:flex;flex-direction:column;gap:6px}
+.segs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.seg{text-align:left;padding:8px 10px;background:var(--velvet2);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.seg b{display:block;font-size:13.5px}.seg small{display:block;font-size:11.5px;color:var(--smoke);line-height:1.3}
+.seg.on{box-shadow:inset 0 0 0 1.5px var(--gold);background:#2a1f10}
+.seg:disabled{opacity:.45}
 /* sheets */
 .overlay{position:fixed;inset:0;background:rgba(4,3,2,.74);display:flex;align-items:flex-end;justify-content:center;z-index:50;animation:fade .18s}
 @keyframes fade{from{opacity:0}}
@@ -532,6 +564,7 @@ nav button:disabled{opacity:.3}
     <footer class="actbar pad" id="actbar"></footer>
   </section>
 </div>
+<div id="club-root"></div>
 <div id="modal-root"></div>
 <div id="dlg-root"></div>
 <div id="fx-root"></div>
@@ -695,6 +728,8 @@ const CHARS={
  doc:{name:'Doc Halloran',look:{skin:0,face:'round',hair:'short',hairColor:4,beard:'stubble',acc:'glasses'},outfit:{style:'jacket',coat:'#e8e4da',shirt:'#9db0b8',lapel:'#d6d1c5'},bg:'#18201f'},
  vance:{name:'Agent Mara Vance',look:{body:'fem',skin:3,face:'narrow',hair:'bun',hairColor:0,acc:'glasses'},outfit:{style:'suit',coat:'#1b1f27',shirt:'#e9e4da',lapel:'#14171d'},bg:'#121820',mood:'angry'},
  vito:{name:'Vito Castellane',look:{skin:1,face:'square',hair:'slick',hairColor:0,beard:'stubble',scar:'eye',acc:'chain'},outfit:{style:'tux',coat:'#141414',shirt:'#f4f0e6',lapel:'#262626',tie:'#8e1b28'},bg:'#24170c',mood:'angry'},
+ nova:{name:'Nova',look:{body:'fem',skin:4,face:'narrow',hair:'curly',hairColor:0,acc:'earring',lips:'red'},outfit:{style:'jacket',coat:'#b8902f',shirt:'#14110c',lapel:'#8a6d2f'},bg:'#1c1030',mood:'smirk'},
+ moose:{name:'Moose',look:{skin:5,face:'square',hair:'bald',hairColor:0,beard:'beard'},outfit:{style:'tux',coat:'#0d0d0d',shirt:'#efe9dc',lapel:'#222',tie:'#0a0a0a'},bg:'#120c10',mood:'angry'},
  odette:{name:'Mama Odette',look:{body:'fem',skin:5,face:'round',hair:'bun',hairColor:5,acc:'earring',lips:'red'},outfit:{style:'jacket',coat:'#5a2a5e',shirt:'#e3c06a',lapel:'#45204a'},bg:'#241426',mood:'smirk'}};
 
 /* =========================================================
@@ -1050,6 +1085,7 @@ function arrest(days,why){
    <div class="sheet-actions"><button class="btn" data-act="close">Take the walk</button></div>`,'bad');
 }
 function hospital(why){
+  if(CN)clubExit(true);
   const bill=Math.min(cash(),60*S.lvl);pay(bill);S.hp=1;sfx('fail');
   lastResult={good:false,icon:'med',t:'Hospitalized',d:why};
   endDay([['Mercy General bill',-bill]],`<p>${esc(why)} You black out and wake up in Mercy General.</p>`,true);
@@ -1188,7 +1224,7 @@ const buyoutCost=i=>DISTRICTS[i].tribute*45;
 function confront(i){
   i=+i;const d=DISTRICTS[i],L=BOSS_LINES[d.boss],cost=buyoutCost(i);
   const ip=(S.str+eff('chr'))*1.1+S.lvl*3,ich=clamp(ip/(ip+d.atk*3)+.05,.1,.85);
-  talk([{who:d.boss,text:L.face},{who:'you',choices:[
+  talk([...(i===2?[{who:null,text:'The DJ cuts the music. Every head in Club Halogen turns toward you.'}]:[]),{who:d.boss,text:L.face},{who:'you',choices:[
     {t:'Settle this the old way.',fx:()=>{DQ.onEnd=()=>startFight('boss',i)}},
     {t:'Back down, or else.',note:`${Math.round(ich*100)}% · Strength + Charm`,fx:()=>{
       if(Math.random()<ich){DQ.onEnd=()=>startFight('boss',i,'shaken');return [{who:null,text:`${CHARS[d.boss].name} flinches. Just for a second, but everybody saw it.`},{who:null,text:'They start the fight rattled (30% less health).'}]}
@@ -1327,6 +1363,7 @@ function endDay(pre=[],intro='',fromHospital=false){
   if(S.storm==='safe'&&fi)body+='<p>The storm hit hard, but your boarded-up fronts opened on time.</p>';
   S.storm=null;
   if(fi){S.clean+=fi;lines.push(['Front businesses',fi,'clean'])}
+  body=clubNightly(lines,body);
   S.buzz={};
   robbed.forEach(n=>body+=`<p>Somebody broke into ${esc(n)} overnight. No income from it today. Security would stop that.</p>`);
   // rackets (dirty)
@@ -1414,7 +1451,7 @@ const BAR_BASS=[[38,41,45,48],[43,46,50,47],[46,45,41,40],[45,49,52,44]];
 const BAR_CHORD=[[62,65,69,72],[58,62,65,70],[58,62,65,69],[57,61,64,67]];
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function scheduler(){
-  if(!AC)return;const beat=60/96;
+  if(!AC)return;if(clubMode)return clubSched();const beat=60/96;
   while(nextNote<AC.currentTime+.3){
     const bar=Math.floor(step/4)%4,b=step%4;
     tone(mtof(BAR_BASS[bar][b]),nextNote,beat*.95,'triangle',.24,musicGain);
@@ -1743,9 +1780,9 @@ const TALKS={
     {t:'Show me a trick.',fx:()=>{aff('wren',6);return [{who:null,text:'She does a standing backflip off the railing and lands with your wallet in her teeth.'}]}},
     {t:'That\'s a sad story.',fx:()=>{aff('wren',3);return [{who:'wren',text:'Is it? I got to fly.'}]}}]}]}]};
 
-function comp(id){return CREW.find(c=>c.id===id)||LEADERS.find(c=>c.id===id)}
+function comp(id){return CREW.find(c=>c.id===id)||LEADERS.find(c=>c.id===id)||(id==='nova'?NOVA:null)}
 const LEADERS=[{id:'deacon',name:'Big Deacon',role:'Iron Saints',fac:'saints'},{id:'calloway',name:'Miss Calloway',role:'The Ledger',fac:'ledger'},{id:'wren',name:'Wren',role:'Nightjars',fac:'nightjars'}];
-function isMember(id){if(S.crew[id])return true;const L=LEADERS.find(l=>l.id===id);return !!(L&&S.fac[L.fac]&&S.fac[L.fac].allied)}
+function isMember(id){if(S.crew[id])return true;if(id==='nova')return !!(S.club&&S.club.metNova);const L=LEADERS.find(l=>l.id===id);return !!(L&&S.fac[L.fac]&&S.fac[L.fac].allied)}
 function cst(id){if(!S.comp[id])S.comp[id]={aff:10,talk:0,day:0,gday:0,dday:0,flirt:false,dates:0,loyal:false};return S.comp[id]}
 const isPartner=id=>S.partner===id&&isMember(id);
 const isLoyal=id=>!!(S.comp[id]&&S.comp[id].loyal&&isMember(id));
@@ -1830,9 +1867,10 @@ function companionMove(){
   if(id==='odette'){S.hp=Math.min(maxHp(),S.hp+Math.round(maxHp()*.5))}
   if(id==='calloway'){const d=Math.round(e.hp*.25);e.hp-=d;L.push(`${d} damage.`)}
   if(id==='wren')fight.smoke=2;
+  if(id==='nova'){fight.smoke=1;const d=Math.round(e.max*.15);e.hp-=d;L.push(`${d} damage.`)}
   sfx('hit');shakeScreen();
   if(e.hp<=0){fight.over=true;renderFight(1,0);return setTimeout(winFight,350)}
-  renderFight(id==='tank'||id==='rosa'||id==='deacon'||id==='calloway'?1:0,0);
+  renderFight(id==='tank'||id==='rosa'||id==='deacon'||id==='calloway'||id==='nova'?1:0,0);
 }
 function partnerMorning(){if(!S.partner||!isMember(S.partner))return '';return `<p><i>${esc(pick(PROF[S.partner].morning))}</i></p>`}
 
@@ -2098,6 +2136,12 @@ const FEED_T={
  fbi:{who:'vance',when:()=>S.won&&S.fed&&!S.fed.won,text:()=>pick(['Public corruption tips can be submitted anonymously. Norfolk deserves better.','Big week for the task force. Some people in this city should be calling their lawyers.']),
   opts:[['Reply: "Good luck with that."',()=>{S.fed.meter=Math.min(100,S.fed.meter+8);S.chr+=1;return 'It goes viral. Charm +1. The federal case +8.'}],
         ['Leave it alone',()=>'Smart.']]},
+ clubvip:{who:'gossip',when:()=>S.club&&S.club.vipDay===S.day-1,text:()=>'Who was that in VIP at Halogen last night 👀 asking for a friend (the friend is me)',
+  opts:[['Reply: "A legend."',()=>{S.chr+=1;addHeat(2);return 'Charm +1, heat +2.'}],['Stay mysterious',()=>{addRep(5);return 'The mystery makes it worse. In a good way. Club rep +5.'}]]},
+ skyy:{who:'vibes',when:()=>S.club&&S.club.celeb===S.day-1,text:()=>'SKYY BANKS was at Halogen last night?? and I was home folding laundry 😭',
+  opts:[['Quote it: "I bought his bottle."',()=>{addRep(4);S.chr+=1;return 'Everybody believes you, because it\'s true. Rep +4, Charm +1.'}],['Scroll past',()=>'You keep it humble.']]},
+ novapost:{who:'nova',when:()=>S.club&&S.club.metNova,text:()=>pick(['Halogen tonight. Bring your worst dance moves, I\'ll fix them.','new edit dropping friday. it\'s a problem. you\'re not ready.','if you request "Mr. Brightside" one more time I\'m playing it for 40 minutes straight. test me.']),
+  opts:[['Leave a heart',()=>{aff('nova',isPartner('nova')?6:4);return 'Nova likes your comment back.'}],['"Play Mr. Brightside."',()=>{aff('nova',2);return 'Nova replies with a single skull emoji. She liked it, though.'}],['Scroll past',()=>'You keep scrolling.']]},
  comp:{who:'pip',when:()=>CREW.some(c=>S.crew[c.id]),make:()=>{const c=pick(CREW.filter(c=>S.crew[c.id]));const t={pip:'Sketched the sunrise from the water tower this morning. Not bad?',tank:'Pigeons came home. All six. Good morning.',rosa:'New personal best down Shore Drive 🏁 don\'t tell Pryce',glitch:'someone in this crew keeps their password on a sticky note. you know who you are.',pryce:'Verdi at the Harrison tonight. Civilization persists.',odette:'Lipstick on, rent paid, enemies nervous. Good morning, Norfolk.'}[c.id];return {who:c.id,cid:c.id,text:t}},
   opts:[['Leave a heart',p=>{aff(p.cid,isPartner(p.cid)?6:4);return `${comp(p.cid).name} likes your comment back.`}],
         ['Roast them in the comments',p=>{const d=p.cid==='rosa'||p.cid==='odette'?3:-2;aff(p.cid,d);return d>0?`${comp(p.cid).name} roasts you right back. They loved it.`:`${comp(p.cid).name} did not find that funny.`}],
@@ -2165,6 +2209,7 @@ const GOALS=[
  ['ov','Take Ocean View from Knuckles',()=>S.dist[0].owned,[600,100]],
  ['rivals','Meet all three rival factions',()=>FACTIONS.every(f=>S.fac[f.id].met),[800,120]],
  ['heist','Pull your first heist from the Crew tab',()=>(S.rec.heists||0)>=1,[2500,200]],
+ ['clubnight','Spend a night out at Club Halogen',()=>!!(S.club&&S.club.last),[400,60]],
  ['fronts3','Own three front businesses',()=>nBiz()>=3,[1500,150]],
  ['lp','Take Lambert\'s Point',()=>S.dist[1].owned,[3000,250]],
  ['partner','Make it official with someone',()=>!!S.partner,[2000,200]],
@@ -2201,6 +2246,9 @@ const ACHS=[
  ['clean3','Not a scratch','Pull a flawless heist',()=>!!(S.heists&&Object.values(S.heists).some(h=>h.flawless))],
  ['jackpot','Three crowns','Hit the jackpot on the Gilded Ace slots',()=>!!S.rec.jackpot],
  ['steady','Steady hands','Nail 25 job minigames',()=>(S.rec.mg||0)>=25],
+ ['vipach','Velvet rope','Get into VIP at Club Halogen',()=>(S.rec.vip||0)>=1],
+ ['dance','Dance machine','Hit 7 perfect beats on the dance floor',()=>!!S.rec.perfectDance],
+ ['packed','Packed house','Get 800 people through the door of your club in one night',()=>!!S.rec.packed],
  ['armory','Locked and loaded','Own every gun in the back room',()=>GUNS.every(g=>S.guns&&S.guns[g.id])],
  ['jack','Jack of all trades','Rule Norfolk once with each of the six trades',()=>globalWins().length>=6]];
 function achGot(){try{return JSON.parse(localStorage.getItem(ACH_KEY)||'{}')}catch(e){return {}}}
@@ -2400,7 +2448,7 @@ const HEISTS=[
  {id:'harbor',name:'The Harborfest Armored Truck',lvl:17,prep:60000,pay:[450000,650000],d:95,blurb:'Every vendor at Waterside banks through one armored truck on the last night of Harborfest.'},
  {id:'gold',name:'Commonwealth Gold Exchange',lvl:21,prep:200000,pay:[1400000,2000000],d:115,blurb:'Downtown\'s private gold vault. Three feet of steel and the best security in Virginia.'}];
 let plan=null;
-const heistMembers=()=>[...CREW.filter(c=>S.crew[c.id]).map(c=>c.id),...LEADERS.filter(l=>isMember(l.id)).map(l=>l.id)];
+const heistMembers=()=>[...CREW.filter(c=>S.crew[c.id]).map(c=>c.id),...LEADERS.filter(l=>isMember(l.id)).map(l=>l.id),...(isMember('nova')?['nova']:[])];
 function youSkill(role){const st=ROLES[role][1];const v=st==='safe'?(S.smt+S.stl)/2:st==='drv'?(S.stl+S.str)/2:eff(st);return Math.round(clamp(v*1.2+S.lvl*1.5+(role==='muscle'&&S.gun?15:0),5,99))}
 function skillOf(who,role){if(who==='you')return youSkill(role);if(who==='temp')return 50;const b=(CREW_SKILL[who]||{})[role]||20;return Math.min(99,b+(isLoyal(who)?6:0)+(isPartner(who)?6:0))}
 const whoName=w=>w==='you'?'You':w==='temp'?'A hired temp':comp(w).name;
@@ -2729,6 +2777,306 @@ function shootMove(e,L){
 function gunFlash(){const f=document.createElement('div');f.className='flash gunflash';$('#fx-root').appendChild(f);setTimeout(()=>f.remove(),220);shakeScreen()}
 
 /* =========================================================
+   CLUB HALOGEN — nights out, Nova the DJ, running your own club
+   ========================================================= */
+const NOVA={id:'nova',name:'Nova',role:'DJ at Club Halogen'};
+const clubSt=()=>S.club||(S.club={rep:0,last:0,metNova:false,party:false,vipDay:0,best:0,cfg:{dj:'house',cover:1,drinks:1,sec:1,theme:'757'},hist:null});
+const ownsClub=()=>!!S.biz.club;
+const clubOpen=()=>S.lvl>=5||ownsClub();
+const HOURS=['11 PM','Midnight','1 AM','2 AM'];
+let CN=null; // tonight's state
+const PROF_NOVA={pro:'she/her',age:29,tag:'Resident DJ at Club Halogen. Grew up in Park Place, learned on her uncle\'s turntables, can read a dance floor like a book. Funny, sharp, allergic to fake people.',
+  likes:'nights out, dancing, honesty, big risks',dislikes:'fake people, cheap moves, cops in the club',
+  react:{style:3,risky:2,kind:2,win:1,bribe:-1,cruel:-3,busted:-2},
+  gifts:{love:['vinyl','gloves'],like:['bracelet','sketch'],hate:['chess']},
+  giftLine:{love:'Nova flips the record over twice, reading every word on the sleeve. "First pressing. You absolute menace. Come here."',like:'"Okay, you\'ve got taste. Noted."',meh:'"Aw. Thanks."',hate:'"Chess? Babe, I DJ. I can\'t sit still for four hours."'},
+  venues:[['After-hours set at Halogen, just the two of you',0,'love'],['Crate digging at the record shop on Granby',60,'like'],['Fancy dinner in Ghent',150,'hate']],
+  date:{love:'Club Halogen, 4 AM, lights down, doors locked. Nova plays you the track she\'s never let anyone hear, and watches your face the whole time.',like:'Two hours in the record bins. She finds a dusty 12-inch, puts your hand on it, and says "this one is us."',hate:'Nova keeps checking her phone. "Who needs three forks? Who are these people?"'},
+  flirt:'Nova slides one headphone off. "You keep coming to the booth like you want a request." She smirks. "Or like you want the DJ."',
+  again:['Nova drops your name into the mix. The whole floor cheers. She winks.','"Careful. I\'ll put you on the guest list forever."'],
+  official:'"I\'ve played a thousand nights for strangers." Nova takes off her headphones and puts them around your neck. "Every set from now on is for you."',
+  morning:['Nova left a burned CD on the pillow. The label just says "us, mix 3."','A voice memo from Nova, 5 AM: thirty seconds of a new beat, then "...okay go back to sleep, I love it here."','Nova is asleep on the couch in last night\'s outfit, headphones still on.'],
+  move:['Drop the bass','Nova kills the lights and drops the bass so hard the floor shakes. Your opponent stumbles, blind and deaf.'],
+  perk:'Club Halogen earns 25% more and VIP is always open',loyalPerk:'Club rep grows twice as fast',
+  chat:['Nova plays you a beat on her phone. "Too much cowbell?" There is never too much cowbell.','"A guy requested Wonderwall. In a club. At 1 AM. I need you to understand how close I came to violence."','Nova is labeling crates of records in silver Sharpie, mouthing the basslines.']};
+const TALKS_NOVA=[
+ {min:0,steps:()=>[{who:'nova',text:'People think DJing is pressing play. It\'s reading two hundred strangers and making them forget their rent for three hours.'},{who:'you',choices:[
+   {t:'Teach me to read a room.',fx:()=>{aff('nova',6);return [{who:'nova',text:'Watch the girls by the bar. When they start dancing, everybody follows. Rule one.'}]}},
+   {t:'So it is pressing play.',fx:()=>{aff('nova',-2);return [{who:'nova',text:'Get out of my booth.'},{who:null,text:'She\'s smiling, though.'}]}}]}]},
+ {min:25,steps:()=>[{who:'nova',text:'My uncle had turntables in his garage in Park Place. Every Saturday the whole block came over. I was eight, standing on a milk crate so I could reach.'},{who:'you',choices:[
+   {t:'Is he still around?',fx:()=>{aff('nova',7);return [{who:'nova',text:'No. He left me the records, though. Every one of them.'},{who:null,text:'She doesn\'t say anything for a while. She doesn\'t have to.'}]}},
+   {t:'Bet you were a terror.',fx:()=>{aff('nova',4);return [{who:'nova',text:'Oh, I was a menace. Still am.'}]}}]}]},
+ {min:50,favor:true,steps:()=>{const c=900*S.lvl;const ch=clamp((S.smt+S.stl+S.lvl*2)/(S.smt+S.stl+S.lvl*2+70),.15,.9);return [{who:'nova',text:'Sable\'s promoter, Dante, has the masters for my album. He says I owe him for "studio time." He\'s been sitting on it for two years.'},{who:'you',choices:[
+   {t:'Buy the masters back.',note:money(c)+' clean',dis:!canPay(c,true),fx:()=>{pay(c,true);loyal('nova');react('legit');return [{who:null,text:'Dante counts the money twice and hands over a hard drive with a smile you want to slap off his face.'},{who:'nova',text:'Two years. Two YEARS. Come here.'}]}},
+   {t:'Steal them from his studio.',note:`${Math.round(ch*100)}% · Smarts + Stealth`,fx:()=>{loyal('nova');react('risky');if(Math.random()<ch)return [{who:null,text:'You walk out of Dante\'s studio with the drive in your jacket and his favorite headphones for good measure.'},{who:'nova',text:'You stole his headphones too? I\'m going to marry you.'}];addHeat(8);return [{who:null,text:'An alarm goes off on the way out, but you have the drive. Heat +8.'},{who:'nova',text:'You came back with my album. That\'s all I heard.'}]}},
+   {t:'Not my fight.',fx:()=>{aff('nova',-10);return [{who:'nova',text:'Right. Okay. I\'ll figure it out myself. Like always.'}]}}]}]}}];
+
+/* ----- the scene: canvas crowd, lasers, strobe ----- */
+let clubRaf=0;
+function clubCanvas(){
+  const cv=$('#club-cv');if(!cv)return;const ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R=mulberry(7);const crowd=Array.from({length:46},(_,k)=>({x:R(),row:R(),ph:R()*6.28,h:.7+R()*.5}));
+  const size=()=>{const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio};size();
+  const t0=performance.now(),bpm=124;
+  const frame=now=>{
+    if(!$('#club-cv'))return;const W=cv.width,H=cv.height,t=(now-t0)/1000,beat=t*bpm/60,bp=beat%1,pulse=Math.pow(1-bp,3);
+    ctx.fillStyle='#07050a';ctx.fillRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W/2,H*.32,0,W/2,H*.32,W*.8);g.addColorStop(0,`rgba(120,30,60,${.35+pulse*.25})`);g.addColorStop(1,'rgba(7,5,10,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // lasers from the booth
+    const bx=W/2,by=H*.18;ctx.globalCompositeOperation='lighter';
+    for(let k=0;k<7;k++){const a=Math.PI/2+Math.sin(t*.9+k)*.9+(k-3)*.18;const col=k%2?'242,214,140':'110,220,230';
+      ctx.strokeStyle=`rgba(${col},${.12+pulse*.25})`;ctx.lineWidth=(1.4+pulse*2)*devicePixelRatio;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+Math.cos(a)*H*1.4,by+Math.sin(a)*H*1.4);ctx.stroke()}
+    ctx.globalCompositeOperation='source-over';
+    // DJ booth
+    const dy=Math.sin(beat*Math.PI)*3*devicePixelRatio;ctx.fillStyle='#3a2440';ctx.beginPath();ctx.arc(W/2,H*.135+dy,H*.022,0,6.29);ctx.fill();ctx.fillRect(W/2-H*.03,H*.155+dy,H*.06,H*.03);ctx.fillStyle='#120c10';ctx.fillRect(W*.36,H*.17,W*.28,H*.06);ctx.fillStyle=`rgba(242,214,140,${.5+pulse*.5})`;ctx.fillRect(W*.36,H*.17,W*.28,2*devicePixelRatio);
+    // crowd silhouettes, back to front
+    crowd.slice().sort((a,b)=>a.row-b.row).forEach(p=>{const y=H*(.36+p.row*.26),s=(12+p.row*20)*devicePixelRatio*p.h,bounce=Math.abs(Math.sin((beat+p.ph/6.28)*Math.PI))*s*.22*(reduce?0:1);
+      const x=p.x*W;ctx.fillStyle=`rgb(${30+p.row*40+pulse*20},${16+p.row*18},${40+p.row*36+pulse*16})`;
+      ctx.beginPath();ctx.arc(x,y-s*1.4-bounce,s*.42,0,6.29);ctx.fill();
+      ctx.beginPath();ctx.ellipse(x,y-bounce*.6,s*.8,s,0,Math.PI,0);ctx.fill();
+      if(p.ph>5.2){ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=s*.22;ctx.beginPath();ctx.moveTo(x+s*.5,y-s*.7-bounce);ctx.lineTo(x+s*.9,y-s*2.1-bounce*1.4);ctx.stroke()}});
+    if(!reduce&&Math.floor(beat)%8===7&&bp<.12){ctx.fillStyle='rgba(255,250,235,.22)';ctx.fillRect(0,0,W,H)}
+    if(CN&&CN.strobe&&fight&&!reduce&&bp<.5){ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(0,0,W,H)}
+    clubRaf=requestAnimationFrame(frame)};
+  cancelAnimationFrame(clubRaf);clubRaf=requestAnimationFrame(frame);
+}
+
+/* ----- entering and the door ----- */
+function enterClub(){
+  if(!clubOpen())return toast('Club Halogen opens up to you at level 5.');
+  const c=clubSt();
+  if(c.last===S.day)return toast('You already went out tonight. Sleep it off.');
+  if(S.energy<20)return toast('Too tired to go out. Grab an espresso or sleep.');
+  S.energy-=20;c.last=S.day;
+  const date=S.partner&&isMember(S.partner)?S.partner:null;
+  CN={hour:0,vip:ownsClub()||c.rep>=60||isPartner('nova'),date:null,strobe:false,log:[],danced:false};
+  commit();
+  clubMode=true;restartMusic();
+  $('#club-root').innerHTML=`<div class="club"><canvas id="club-cv" aria-hidden="true"></canvas><div class="club-ui" id="club-ui"></div></div>`;
+  clubCanvas();
+  const steps=[];
+  if(date)steps.push({who:'you',choices:[{t:`Bring ${comp(date).name}`,fx:()=>{CN.date=date;aff(date,3);return [{who:date,text:pick(['Finally, a night out with you that doesn\'t end in a getaway.','Hope you can dance. I\'m not carrying you.','Wear the good jacket.'])}]}},{t:'Go alone tonight',fx:()=>[]}]});
+  if(ownsClub())steps.push({who:'moose',text:m('Boss. Your table\'s ready.','Boss. Your table\'s ready. Some asshole tried to take it. He\'s in the alley now.')});
+  else if(!CN.vip)steps.push({who:'moose',text:m('Line starts back there. Unless you got a reason I should let you skip it.','Line starts back there, chief. Unless you got a damn good reason to skip it.')},{who:'you',choices:doorChoices()});
+  else steps.push({who:'moose',text:'Evening. VIP\'s open for you. Go on up.'});
+  talk(steps,()=>{if(!S.club.party&&isOpen(2)&&!S.dist[2].owned&&S.lvl>=10)return sablesParty();renderClub()});
+}
+function doorChoices(){
+  const L=S.lvl,skip=Math.round(30*L),vipFee=Math.round(250*L);
+  const look=eff('chr')+OUTFITS[S.outfit].chr*2+S.club.rep/2,ch=clamp(look/(look+30+L*4),.1,.92);
+  return [
+   {t:'Walk up like you own the place.',note:`${Math.round(ch*100)}% · Charm + outfit`,fx:()=>{if(Math.random()<ch){S.club.rep+=3;react('style');return [{who:'moose',text:'...Yeah, alright. Go on in.'}]}CN.hour=1;return [{who:'moose',text:m('Nice try. Back of the line.','Cute. Back of the fuckin\' line.')},{who:null,text:'You wait an hour in the cold. Ocean wind and all.'}]}},
+   {t:'Slip Moose some cash.',note:money(skip),dis:!canPay(skip),fx:()=>{pay(skip);return [{who:'moose',text:'Welcome to Halogen.'}]}},
+   {t:'Pay for VIP.',note:money(vipFee),dis:!canPay(vipFee),fx:()=>{pay(vipFee);CN.vip=true;S.club.rep+=5;react('style');return [{who:'moose',text:'Right this way. Bottle\'s on its way up.'}]}},
+   {t:'Wait in line like everybody else.',fx:()=>{CN.hour=1;return [{who:null,text:'An hour later, you\'re in.'}]}}];
+}
+
+/* ----- inside ----- */
+function renderClub(){
+  const ui=$('#club-ui');if(!ui||!CN)return;
+  if(CN.hour>=HOURS.length)return closingTime();
+  const c=clubSt(),nova=c.metNova;
+  ui.innerHTML=`<div class="club-top"><div><div class="eyebrow">Club Halogen · NEON District</div><div class="club-hour gilt">${HOURS[CN.hour]}</div></div>
+    <div class="club-rep"><small>Club rep</small><div class="tr"><div class="fl" style="width:${Math.min(100,c.rep)}%"></div></div><span class="num">${Math.round(Math.min(100,c.rep))}</span></div></div>
+   ${CN.date?`<div class="club-date"><span class="mini-pt frame">${charPt(CN.date)}</span>${esc(comp(CN.date).name)} is with you tonight</div>`:''}
+   ${CN.msg?`<div class="club-msg">${esc(CN.msg)}</div>`:''}
+   <div class="spots">
+    <button class="spot" data-act="clubSpot" data-arg="bar"><b>The bar</b><small>Buy a round or just listen</small></button>
+    <button class="spot" data-act="clubSpot" data-arg="dance"><b>Dance floor</b><small>Hit the beat for rep and Charm</small></button>
+    <button class="spot" data-act="clubSpot" data-arg="booth"><b>DJ booth</b><small>${nova?'Nova is spinning':'Who\'s the DJ tonight?'}</small></button>
+    <button class="spot ${CN.vip?'':'lock'}" data-act="clubSpot" data-arg="vip"><b>VIP</b><small>${CN.vip?'Bosses and big money':'Rep 60, own the club, or pay at the door'}</small></button>
+    <button class="spot" data-act="clubSpot" data-arg="line"><b>Bathroom line</b><small>${S.path==='dealer'?'Your best customers':'Everybody\'s business'}</small></button>
+    <button class="spot leave" data-act="clubLeave"><b>Head home</b><small>Call it a night</small></button>
+   </div>
+   <p class="note club-note">Each stop takes an hour. The lights come up at 3 AM.</p>`;
+}
+function clubHour(after){CN.hour++;
+  if(CN.hour<HOURS.length&&Math.random()<.24){const ev=clubEvent();if(ev)return talk(ev,()=>{flushReact();commit();renderClub()})}
+  flushReact();commit();renderClub();
+}
+function addRep(n){const c=clubSt();c.rep=clamp(c.rep+n*(isLoyal('nova')?2:1),0,100)}
+const SPOT={
+ bar(){const c=Math.round(40*S.lvl);
+  talk([{who:null,text:m('The bartender slides you a napkin with a lipstick kiss on it. Not hers. She has no idea whose.','The bartender slides you a napkin with a lipstick kiss on it. "Not mine," she says. "Guy at the end left it for you. He\'s been staring for an hour. Godspeed."')},{who:'you',choices:[
+   {t:'Buy a round for the room.',note:money(c),dis:!canPay(c),fx:()=>{pay(c);addRep(7);react('style');sfx('cash');S.rec.rounds=(S.rec.rounds||0)+1;return [{who:null,text:'The whole bar raises a glass to you. Rep +7.'}]}},
+   {t:'Nurse a drink and listen.',fx:()=>{if(Math.random()<.45){S.tip=true;return [{who:null,text:pick(['Two guys from the Lambert\'s Point piers argue about a shipment coming in light. You file it away. Your next job is easier and pays 50% more.','A drunk banker brags about his safe combination. Out loud. To the bartender. Your next job is easier and pays 50% more.'])}]}return [{who:null,text:m('Mostly you hear a man explain crypto to a woman who is clearly an accountant.','Mostly you hear a dude explain crypto to a woman who is clearly an accountant. She lets him dig the whole damn hole.')}]}}]}],()=>clubHour())},
+ dance(){danceGame()},
+ booth(){const c=clubSt();
+  if(!c.metNova){c.metNova=true;cst('nova');aff('nova',5);
+   return talk([{who:null,text:'The DJ is a woman in a gold jacket with headphones around her neck, mixing two records like she\'s arguing with them and winning.'},
+    {who:'nova',text:m('Request? I\'m Nova. Before you ask, no, I won\'t play that song.','Request? I\'m Nova. Before you ask: no, I won\'t play that song. Whatever it is. Hell no.')},
+    {who:'you',choices:[{t:'Play whatever you want. I\'ll dance to it.',fx:()=>{aff('nova',6);return [{who:'nova',text:'Oh, I like you. Stay close to the booth.'}]}},
+      {t:'I\'m here to see you, not the music.',fx:()=>{aff('nova',4);return [{who:'nova',text:'Smooth. Too smooth. I\'ll allow it. Once.'}]}},
+      {t:'You\'re the best thing in this club.',fx:()=>{aff('nova',3);return [{who:'nova',text:'Easy, tiger. You haven\'t heard my second hour.'}]}}]},
+    {who:null,text:'Nova is in your Crew tab now. Hang out, bring gifts, and visit the booth to get closer.'}],()=>clubHour())}
+  const st=cst('nova'),steps=[{who:'nova',text:pick(PROF.nova.chat)}];
+  const ch={who:'you',choices:[{t:'Ask for a shout-out.',fx:()=>{addRep(4);aff('nova',2);return [{who:null,text:`Nova cuts the music: "This next one goes out to ${S.name}, the realest in the building." The room cheers. Rep +4.`}]}}]};
+  if(st.aff>=35&&!isPartner('nova'))ch.choices.unshift({t:'Flirt',note:'Romance',fx:()=>doFlirt('nova')});
+  else if(isPartner('nova'))ch.choices.unshift({t:'Kiss her over the decks',fx:()=>{aff('nova',3);addRep(2);return [{who:null,text:'The crowd loses it. Nova does not miss a beat.'}]}});
+  const T=TALKS_NOVA[st.talk];if(T&&st.aff>=T.min&&st.day!==S.day){st.day=S.day;st.talk++;steps.splice(0,1,...T.steps())}
+  steps.push(ch);aff('nova',1);talk(steps,()=>clubHour())},
+ vip(){if(!CN.vip)return toast('VIP is closed to you. Build rep, buy the club, or pay at the door.');
+  const S2=S;S.club.vipDay=S.day;S.rec.vip=(S.rec.vip||0)+1;
+  const fs=FACTIONS.filter(f=>S.fac[f.id].alive&&!S.fac[f.id].allied);
+  if(!fs.length){addRep(4);return talk([{who:null,text:'VIP is yours tonight. Every table sends a drink over. Rep +4.'}],()=>clubHour())}
+  const f=pick(fs),L=f.leader,bottle=Math.round(120*S.lvl);
+  talk([{who:null,text:`${CHARS[L].name} is holding court in the corner booth with ${f.name}.`},
+   {who:L,text:{deacon:m('Didn\'t figure you for a club rat. Sit down. Saints don\'t bite. Much.','Didn\'t figure you for a club rat. Sit your ass down. Saints don\'t bite. Much.'),calloway:'I don\'t dance. I observe. You may sit, briefly.',wren:'Ooh, look who got the wristband! Sit, sit. I stole these chairs.'}[L]},
+   {who:'you',choices:[
+    {t:'Send a bottle to their table.',note:money(bottle),dis:!canPay(bottle),fx:()=>{pay(bottle);facRel(f.id,12);addRep(3);return [{who:L,text:'Generous. I\'ll remember it.'},{who:null,text:`${f.name} relations +12.`}]}},
+    {t:'Talk business.',note:'Charm',fx:()=>{const p=eff('chr')+S.lvl*2;if(Math.random()<clamp(p/(p+60),.15,.85)){const g=Math.round(150*S.lvl);S.dirty+=g;facRel(f.id,6);return [{who:null,text:`You leave with a handshake deal and ${money(g)} in an envelope.`}]}facRel(f.id,-5);return [{who:L,text:'No.'}]}},
+    {t:'Start something.',fx:()=>{facRel(f.id,-15);react('violent');DQ.onEnd=()=>{CN.strobe=true;startFight('enforcer',f.id)};return [{who:null,text:m('You flip their table. The music keeps going. The crowd parts.','You flip their table. Champagne everywhere. "Oh, you dumb son of a bitch," someone says, delighted.')}]}}]}],()=>clubHour())},
+ line(){
+  if(S.path==='dealer'){const g=Math.round(70*S.lvl);
+   return talk([{who:null,text:m('The bathroom line is long, and every face in it knows yours.','The bathroom line is twenty deep and every single person in it is looking at you like you\'re Santa Claus.')},{who:'you',choices:[
+    {t:m('Work the line.','Sell to the line.'),note:`+${money(g)} · heat`,fx:()=>{if(Math.random()<.14+S.heat/400){DQ.onEnd=()=>{clubExit(true);arrest(1,'Rourke was in the bathroom line. Undercover. In a terrible wig.')};return [{who:'rourke',text:m('Evening. Nice night for it.','Evening, dipshit. Love the hustle.')}]}S.dirty+=g;addHeat(5);S.rec.earned+=g;react('risky');return [{who:null,text:`You clear ${money(g)} dirty before the DJ even changes the song. Heat +5.`}]}},
+    {t:'Not tonight.',fx:()=>[]}]}],()=>clubHour())}
+  talk([{who:null,text:m('The bathroom line moves at the speed of gossip.','The bathroom line is twenty deep and nobody in it actually needs to pee.')},{who:'you',choices:[
+   {t:'Listen in.',fx:()=>{S.tip=Math.random()<.5;return [{who:null,text:S.tip?'Somebody\'s cousin works security at a jewelry store and hates his boss. Your next job is easier and pays 50% more.':'You learn a lot about someone named Brittany. None of it useful.'}]}},
+   {t:'Tell Moose there\'s dealing in the bathroom.',fx:()=>{addRep(5);addHeat(-3);return [{who:'moose',text:'Appreciate it. I\'ll handle it.'},{who:null,text:'Rep +5, heat -3.'}]}}]}],()=>clubHour())}};
+
+/* ----- random nights ----- */
+function clubEvent(){
+  const hostile=FACTIONS.filter(f=>S.fac[f.id].alive&&!S.fac[f.id].allied&&S.fac[f.id].rel<=-40);
+  const pool=['fight','celeb','rourke'];if(hostile.length&&S.lvl>=8)pool.push('hit','hit');if(CN.date)pool.push('ex');
+  const k=pick(pool);
+  if(k==='fight')return [{who:null,text:m('A fight breaks out by the bar. Two guys, one girlfriend, zero brain cells.','A fight breaks out by the bar. Two dudes, one girlfriend, and zero brain cells between the three of them.')},{who:'you',choices:[
+    {t:'Break it up.',note:'Strength',fx:()=>{if(Math.random()<clamp((S.str+S.lvl)/(S.str+S.lvl+30),.2,.9)){addRep(6);react('violent');return [{who:'moose',text:'Nice. Want a job?'},{who:null,text:'Rep +6.'}]}S.hp=Math.max(1,S.hp-12);return [{who:null,text:'You catch an elbow for your trouble. -12 health.'}]}},
+    {t:'Get a better spot to watch.',fx:()=>[{who:null,text:'Front row. Worth it.'}]}]}];
+  if(k==='celeb'){S.club.celeb=S.day;return [{who:null,text:'Skyy Banks, the rapper from the 757 with three songs on the radio, walks in with an entourage of eleven.'},{who:'you',choices:[
+    {t:'Send a bottle to his table.',note:money(80*S.lvl),dis:!canPay(80*S.lvl),fx:()=>{pay(80*S.lvl);addRep(10);S.chr+=1;return [{who:null,text:'Skyy raises the bottle to you across the room. Everybody saw it. Rep +10, Charm +1.'}]}},
+    {t:'Play it cool.',fx:()=>{addRep(2);return [{who:null,text:'He notices you didn\'t notice him. That\'s its own kind of power.'}]}}]}]}
+  if(k==='rourke')return [{who:'rourke',text:m('Fancy seeing you here. I\'m off duty. Mostly.','Fancy seeing you here. I\'m off duty. Mostly. Buy me a drink or get the hell away from me.')},{who:'you',choices:[
+    {t:'Buy him a drink.',fx:()=>{addHeat(-6);return [{who:'rourke',text:'...This doesn\'t make us friends.'},{who:null,text:'Heat -6.'}]}},
+    {t:'Dance near him aggressively.',fx:()=>{addHeat(4);addRep(5);react('risky');return [{who:null,text:'The whole club watches you dance circles around a cop. Rourke leaves. Rep +5, heat +4.'}]}}]}];
+  if(k==='hit'){const f=pick(hostile);return [{who:null,text:`Somebody grabs the DJ\'s mic and yells your name. ${f.name} came for you on the dance floor. The strobes kick on.`},()=>{DQ.onEnd=()=>{CN.strobe=true;startFight('enforcer',f.id)};return []}]}
+  if(k==='ex'){const d=CN.date;return [{who:null,text:`${comp(d).name}\'s ex just walked in. And is walking over.`},{who:'you',choices:[
+    {t:'Put an arm around them.',fx:()=>{aff(d,6);return [{who:d,text:'...Okay, that was hot.'}]}},
+    {t:'Have Moose show the ex out.',fx:()=>{aff(d,4);addRep(2);return [{who:'moose',text:'Done.'}]}},
+    {t:'Let them talk it out.',fx:()=>{aff(d,-4);return [{who:d,text:'Thanks for nothing.'}]}}]}]}
+  return null;
+}
+
+/* ----- the dance floor: tap on the beat ----- */
+let DG=null;
+function danceGame(){
+  const ui=$('#club-ui');DG={t0:performance.now()+600,beat:60000/124,hits:[],n:8,done:false};
+  ui.innerHTML=`<div class="eyebrow" style="text-align:center">Dance floor</div><h2 class="gilt" style="text-align:center">Hit the beat</h2>
+   <p class="note" style="text-align:center">Tap when the ring closes on the circle. Eight beats.</p>
+   <button class="dance-pad" data-act="danceTap" aria-label="Tap on the beat"><span class="ring" id="dg-ring"></span><span class="core"></span><span class="dg-score" id="dg-score">0 / 8</span></button>
+   <div class="dg-dots" id="dg-dots">${'<i></i>'.repeat(8)}</div>`;
+  const loop=now=>{if(!DG||DG.done)return;const r=$('#dg-ring');const ph=((now-DG.t0)/DG.beat);
+    if(ph>DG.n+.5)return danceEnd();
+    const f=ph<0?0:1-(ph%1);if(r){r.style.transform=`scale(${1+f*1.6})`;r.style.opacity=ph<0?.3:1}requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+}
+function danceTap(){
+  if(!DG||DG.done)return;const ph=(performance.now()-DG.t0)/DG.beat;if(ph<-.3)return;
+  const idx=Math.round(ph);if(idx<1||idx>DG.n||DG.hits[idx-1]!==undefined)return;
+  const d=Math.abs(ph-idx),q=d<.09?2:d<.2?1:0;DG.hits[idx-1]=q;
+  const dot=document.querySelectorAll('#dg-dots i')[idx-1];if(dot)dot.className=['miss','ok','perfect'][q];
+  const sc=DG.hits.filter(x=>x>0).length;const e=$('#dg-score');if(e)e.textContent=`${sc} / 8`;
+  sfx(q?'tick':'whiff');if(q===2)vib(12);
+}
+function danceEnd(){
+  DG.done=true;const per=DG.hits.filter(x=>x===2).length,ok=DG.hits.filter(x=>x>0).length;DG=null;
+  const rep=Math.round(ok*1.2+per*.8);addRep(rep);if(ok>=6)S.chr=Math.round((S.chr+.5)*10)/10;
+  S.club.best=Math.max(S.club.best||0,per);if(per>=7)S.rec.perfectDance=1;
+  if(S.club.metNova)aff('nova',ok>=6?3:1);if(CN.date)aff(CN.date,ok>=6?5:2);
+  CN.msg=ok>=7?`You owned the floor. ${per} perfect. Rep +${rep}${ok>=6?', Charm +0.5':''}.`:ok>=4?`Solid. ${ok} of 8 on the beat. Rep +${rep}.`:m(`Rough night on the floor. ${ok} of 8. Rep +${rep}.`,`You dance like a dad at a cookout. ${ok} of 8. Rep +${rep}.`);
+  sfx(ok>=6?'level':'tick');clubHour();
+}
+
+/* ----- closing time and leaving ----- */
+function closingTime(){
+  const nova=S.club.metNova&&cst('nova').aff>=50;
+  const steps=[{who:null,text:m('3 AM. The lights come up. Everyone looks worse than they thought.','3 AM. The lights come up and everybody looks like hell. Someone is crying in the coat check. Classic Halogen.')}];
+  if(nova&&!CN.date)steps.push({who:'nova',text:isPartner('nova')?'Stay. I\'ll lock up. You can be my after-party.':'Hey. You. Help me carry crates to my car, and I\'ll let you pick the breakfast spot.'},{who:null,text:'The rest of the night is nobody\'s business.'}),aff('nova',3);
+  talk(steps,()=>clubExit())
+}
+function clubExit(silent){
+  cancelAnimationFrame(clubRaf);$('#club-root').innerHTML='';const had=CN;CN=null;DG=null;clubMode=false;restartMusic();
+  if(!silent&&had){lastResult={good:true,icon:'glass',t:'Night out at Club Halogen',d:`Club rep ${Math.round(S.club.rep)}.`}}
+  flushReact();commit();
+}
+
+/* ----- Sable's birthday party: one night, every boss in one room ----- */
+function sablesParty(){
+  S.club.party=true;CN.vip=true;CN.strobe=false;
+  const fs=FACTIONS.filter(f=>S.fac[f.id].alive);
+  const steps=[{who:null,text:'Tonight Club Halogen is closed to the public. Gold balloons. A champagne tower. Lady Sable\'s birthday, and somehow you\'re on the list.'},
+   {who:'sable',text:m('Darling! You came. Everyone who matters in Norfolk is here tonight. Try not to get anyone killed. At least not before cake.','Darling! You came. Everyone who matters in Norfolk is in this room tonight. Try not to get anyone killed before the cake. It\'s tres leches and I will be so pissed.')},
+   {who:'you',choices:[
+    {t:'Give a toast to Sable.',note:'Charm',fx:()=>{const ok=Math.random()<clamp((eff('chr')+S.lvl)/(eff('chr')+S.lvl+50),.2,.9);if(ok){S.dist[2].inf=Math.min(100,S.dist[2].inf+15);addRep(10);return [{who:null,text:'The room laughs in all the right places. Sable raises her glass to you, and half the NEON District decides they like you. Influence +15, rep +10.'}]}return [{who:null,text:'The toast runs long. Someone coughs. Sable smiles the smile of a woman planning your funeral.'}]}},
+    {t:'Work the room.',fx:()=>{fs.forEach(f=>facRel(f.id,6));return [{who:null,text:`You shake every hand. ${fs.map(f=>CHARS[f.leader].name).join(', ')} all walk away thinking you\'re their friend. Every faction +6.`}]}},
+    {t:'Spike the champagne tower.',fx:()=>{S.dist[2].inf=Math.min(100,S.dist[2].inf+25);addHeat(10);fs.forEach(f=>facRel(f.id,-8));react('risky');return [{who:null,text:m('By midnight the whole party is dancing on tables. Sable\'s night is a disaster and the NEON District talks about nothing else. Influence +25, heat +10, every faction -8.','By midnight Calloway is doing the worm and Deacon is crying about his mama. The party is an absolute shitshow and the NEON District talks about nothing else. Influence +25, heat +10, every faction -8.')}]}}]},
+   ...(fs.length?[{who:fs[0].leader,text:{deacon:'Hell of a party. Shame about the music.',calloway:'I\'ve calculated the cost of this party. She\'s insane. I respect it.',wren:'I stole three of the party favors and one of the guests. Kidding. Mostly.'}[fs[0].leader]}]:[]),
+   {who:'sable',text:'Enjoy yourself, darling. Nobody leaves my party without dancing.'},
+   {who:null,text:'Sable\'s birthday raised your standing in the NEON District. The rest of the night is yours.'}];
+  talk(steps,()=>{flushReact();commit();renderClub()});
+}
+
+/* ----- running your own club ----- */
+const CLUB_OPT={
+ dj:[['house','House DJ','Free',0,1],['nova','Nova','Fan favorite',1,1.4],['guest','Out-of-town headliner','Big draw',2,1.8]],
+ cover:[[0,'Free','More people, no door money'],[1,'$20','Balanced'],[2,'$50','Fewer, richer people']],
+ drinks:[[0,'Cheap','More drinking, thin margins'],[1,'Normal','Balanced'],[2,'Bottle service','Big spenders only']],
+ sec:[[0,'Skeleton','Cheap, more fights'],[1,'Standard','Balanced'],[2,'Heavy','Few fights, expensive']],
+ theme:[['757','757 Night','Hometown hip-hop. Always works.'],['fleet','Fleet Week Sailor Night','Huge when the fleet\'s in'],['throw','Throwback Thursday','Steady older crowd'],['tides','Tides Postgame Party','Huge after a big game'],['latin','Noche Latina','Packs out on payday weekends']]};
+function clubProjection(){
+  const c=clubSt().cfg,lv=S.biz.club?S.biz.club.lvl:1,nx=news();
+  let crowd=180+lv*90+clubSt().rep*3;
+  const dj=CLUB_OPT.dj.find(d=>d[0]===c.dj);crowd*=dj[4];
+  crowd*=[1.35,1,.7][c.cover];crowd*=[1.15,1,.8][c.drinks];
+  const hot={fleet:/Fleet/.test(nx.h),tides:/Tides/.test(nx.h),latin:/payday/i.test(nx.h)};
+  crowd*=c.theme==='757'?1.1:hot[c.theme]?1.7:c.theme==='throw'?1:.85;
+  if(isPartner('nova'))crowd*=1.25;
+  const door=[0,20,50][c.cover],spend=[18,30,75][c.drinks];
+  const gross=Math.round(crowd*(door+spend));
+  const djFee=c.dj==='guest'?3500*lv:c.dj==='nova'&&!isPartner('nova')&&!isLoyal('nova')?1200*lv:0;
+  const secCost=[300,900,2200][c.sec]*lv;
+  return {crowd:Math.round(crowd),gross,cost:djFee+secCost,net:gross-djFee-secCost,fightCh:[.35,.15,.05][c.sec]};
+}
+function clubNightly(lines,body){
+  if(!S.biz.club)return body;const p=clubProjection();
+  lines.push([`Club Halogen night (${p.crowd} through the door)`,p.net,'clean']);S.clean+=p.net;S.rec.earned+=Math.max(0,p.net);
+  S.club.hist={crowd:p.crowd,net:p.net,day:S.day};
+  if(p.crowd>=800)S.rec.packed=1;
+  if(Math.random()<p.fightCh){const d=Math.round(p.gross*.15);S.clean-=d;lines.push(['Brawl damages at Halogen',-d,'clean'])}
+  if(clubSt().cfg.theme&&Math.random()<.06){addHeat(8);body+='<p>Vice cops did a walk-through at Club Halogen last night. Heat +8.</p>'}
+  if(S.path==='dealer'&&clubSt().cfg.sec<2){const g=Math.round(p.crowd*4);S.dirty+=g;lines.push(['Your people worked the bathrooms',g,'dirty']);addHeat(3)}
+  return body;
+}
+function clubSheet(){
+  const c=clubSt().cfg,p=clubProjection(),novaOk=clubSt().metNova;
+  const seg=(key,opts,lab)=>`<div class="cfg"><div class="eyebrow">${lab}</div><div class="segs">${opts.map(o=>{const v=o[0],dis=key==='dj'&&v==='nova'&&!novaOk;return `<button class="seg ${c[key]===v?'on':''}" data-act="clubCfg" data-arg="${key}|${v}" ${dis?'disabled':''}><b>${esc(o[1])}</b><small>${esc(dis?'Meet her at the booth first':o[2])}</small></button>`}).join('')}</div></div>`;
+  modal(`<div class="eyebrow">Your club</div><h2 class="gilt">Run Club Halogen</h2>
+   <p>Set tonight's lineup. It runs every night you own it and pays out in the morning as clean money.</p>
+   ${seg('theme',CLUB_OPT.theme,'Theme night')}${seg('dj',CLUB_OPT.dj,'DJ')}${seg('cover',CLUB_OPT.cover,'Cover charge')}${seg('drinks',CLUB_OPT.drinks,'Drink prices')}${seg('sec',CLUB_OPT.sec,'Security')}
+   <div class="lines"><div><span>Expected crowd</span><span>${p.crowd}</span></div><div><span>Door and bar</span><span class="pos">${money(p.gross)}</span></div><div><span>DJ and security</span><span class="neg">-${money(p.cost)}</span></div><div><span>Expected profit</span><span class="${p.net>=0?'pos':'neg'}">${money(p.net)}</span></div><div><span>Chance of a brawl</span><span>${Math.round(p.fightCh*100)}%</span></div></div>
+   <p class="note">Theme nights pay off big when they match the day's trending news. Club rep from your nights out brings more people.</p>
+   <button class="btn" data-act="close">Done</button>`);
+}
+const CLUBACT={
+ club:enterClub,clubLeave(){talk([{who:null,text:CN&&CN.date?`You and ${comp(CN.date).name} slip out the side door.`:'You slip out the side door into the salt air.'}],()=>clubExit())},
+ clubSpot(k){if(!CN)return;CN.msg='';SPOT[k]()},danceTap,clubRun:clubSheet,
+ clubCfg(a){const [k,v]=a.split('|');clubSt().cfg[k]=isNaN(+v)||k==='theme'||k==='dj'?v:+v;sfx('tick');save();clubSheet();const sh=document.querySelector('.sheet');if(sh){sh.style.animation='none';sh.parentNode.style.animation='none'}}};
+let clubMode=false;
+function restartMusic(){if(!AC)return;step=0;nextNote=AC.currentTime+.08}
+
+PROF.nova=PROF_NOVA;TALKS.nova=TALKS_NOVA;CREW_SKILL.nova={face:82,lookout:60,hacker:55,driver:40,safe:30,muscle:20};
+function clubSched(){const e8=60/124/2;
+  while(nextNote<AC.currentTime+.3){const s8=step%16,bar=Math.floor(step/16)%4;
+    if(s8%4===0){const o=tone(140,nextNote,.3,'sine',.55,musicGain);o.frequency.exponentialRampToValueAtTime(42,nextNote+.26)}
+    if(s8%4===2){noise(nextNote,.05,.07,8000,musicGain);tone(mtof([33,33,36,31][bar]),nextNote,e8*1.6,'triangle',.26,musicGain)}
+    if(s8%2===1)noise(nextNote,.03,.035,9000,musicGain);
+    if(s8===4||s8===12)noise(nextNote,.14,.1,1400,musicGain);
+    if(s8===0)[[57,60,64],[57,60,64],[60,64,67],[55,59,62]][bar].forEach(n=>tone(mtof(n),nextNote,e8*3,'sawtooth',.012,musicGain));
+    if(s8===10&&bar%2)[[57,60,64],[60,64,67]][bar>>1].forEach(n=>tone(mtof(n+12),nextNote,e8*1.5,'sine',.02,musicGain));
+    nextNote+=e8;step++}}
+
+/* =========================================================
    RENDER
    ========================================================= */
 let toastT=null;
@@ -2776,7 +3124,7 @@ function ring(p){const r=15,c=2*Math.PI*r;const col=p>=70?'#93c9a0':p>=40?'#d4af
 
 function renderStreets(){
   let h=resultHtml();
-  h+=goalsCard();h+=missionCard();
+  h+=goalsCard();h+=missionCard();h+=clubCard();
   h+=`<div class="sec"><div class="sec-head"><h2 class="gilt">The Jobs</h2><span class="eyebrow">Nerve ${S.nerve}/${maxNerve()}</span></div><div class="jobs">`;
   let lockedShown=0;
   for(const c of crimesFor()){
@@ -2814,6 +3162,13 @@ function missionCard(){
    <div class="acts">${lock?`<span class="chip">Opens at level ${m[1]}</span>`:today?'<span class="chip">Back tomorrow</span>':`<button class="btn sm red" data-act="mission" ${S.nerve<5||S.energy<20?'disabled':''}>Take the job · 5 nerve · 20 energy</button>`}</div></div></div>`;
   return h;
 }
+function clubCard(){
+  const c=clubSt(),open=clubOpen(),went=c.last===S.day;
+  return `<div class="sec"><div class="sec-head"><h2 class="gilt">Nightlife</h2><span class="eyebrow">Club rep ${Math.round(c.rep)}</span></div>
+   <div class="front nightcard"><div class="front-head"><div><div class="front-name">Club Halogen</div><div class="row-sub"><span>NEON District</span>${ownsClub()?'<span class="pos">Yours</span>':''}${c.metNova?'<span>Nova is spinning</span>':''}</div></div><span class="ico">${icon('glass')}</span></div>
+   <p class="note">Get past the door, work the bar, own the dance floor, and see who's holding court in VIP. One night out per day.</p>
+   <div class="front-acts">${!open?'<span class="chip">Level 5</span>':went?'<span class="chip">Back tomorrow night</span>':`<button class="btn sm red" data-act="club" ${S.energy<20?'disabled':''}>Go out · 20 energy</button>`}</div></div></div>`;
+}
 function renderCity(){
   if(!isOpen(selDist)&&!S.dist[selDist].owned){selDist=0}
   const i=selDist,d=DISTRICTS[i],st=S.dist[i],open=isOpen(i),sc=[1,4,12,35,100][i];
@@ -2847,6 +3202,7 @@ function frontCard(b){
     <div class="row-sub"><span>Washes ${money(frontCap(b))}/night</span>${st.mgr?'<span class="pos">Manager</span>':''}${st.sec?'<span class="pos">Security</span>':''}</div>
     <div class="front-acts">
      ${st.lvl<5?`<button class="btn sm" data-act="biz" data-arg="${b.id}|up" ${!canPay(bizCost(b),true)?'disabled':''}>Upgrade ${money(bizCost(b))}</button>`:'<span class="chip gold">Max level</span>'}
+     ${b.id==='club'?'<button class="btn sm red" data-act="clubRun">Run the club</button>':''}
      ${st.mgr?'':`<button class="btn sm ghost" data-act="biz" data-arg="${b.id}|mgr" ${!canPay(Math.round(b.price*.6),true)?'disabled':''}>Manager ${money(b.price*.6)}</button>`}
      ${st.sec?'':`<button class="btn sm ghost" data-act="biz" data-arg="${b.id}|sec" ${!canPay(Math.round(b.price*.35),true)?'disabled':''}>Security ${money(b.price*.35)}</button>`}
     </div></div>`;
@@ -2969,7 +3325,7 @@ function compCard(id){
   return h;
 }
 function renderCrew(){
-  const members=[...CREW.filter(c=>S.crew[c.id]),...LEADERS.filter(l=>isMember(l.id))];
+  const members=[...CREW.filter(c=>S.crew[c.id]),...LEADERS.filter(l=>isMember(l.id)),...(isMember('nova')?[NOVA]:[])];
   let h=resultHtml();
   h+=heistsSection();
   h+=`<p class="note">Companions react to how you play. Hang out once a day, bring gifts they like, and take one along to fights for a special move. Flirt at Friendly, date at 50, and make it official after a couple of good dates.</p>`;
@@ -3074,6 +3430,7 @@ function howto(){
    <p><b>Rivals.</b> Three factions grow stronger every day. Parley, pay tribute, sabotage, hit their crew, ally with them, or wipe them out. Allied leaders join your crew.</p>
    <p><b>You.</b> Train your stats, change your look and buy suits that add Charm.</p>
    <p><b>Grapevine.</b> Every morning your phone shows your bank alert, messages and the feed. Some posts have reply options, and what you say has real effects on heat, rivals, your fronts and your crew. Tap the phone button to reopen it.</p>
+   <p><b>Nightlife.</b> Go out to Club Halogen from the Streets tab, once a night. Get past the door, buy rounds, dance, visit Nova at the DJ booth, and work VIP. Own the club and you run it every night from Empire.</p>
    <p><b>Guns.</b> The back room at the pawn shop, in the Market. A gun adds a Shoot move to fights. Every shot draws heat, and getting booked while carrying adds a gun charge.</p>
    <p><b>Heists.</b> On the Crew tab. Choose quiet, loud or smart, put the best person in each role, and pull off three phases.</p>
    <p><b>The Gilded Ace.</b> In the Market. Blackjack, dice and slots. Winnings are paid as clean money.</p>
@@ -3149,7 +3506,7 @@ const ACT={
  doImport(n){n=+n;const t=decodeSave($('#code-in').value);if(!t)return toast('That code didn\'t work. Check you copied all of it.');
    try{localStorage.setItem(slotKey(n),JSON.stringify(t))}catch(e){return toast('Couldn\'t save on this device.')}
    toast(`Loaded ${t.name} into slot ${n}.`);sfx('buy');if(S&&n===curSlot){S=t;render()}refreshTitle();slotsSheet('load')},
- ...GUNACT,
+ ...GUNACT,...CLUBACT,
  setMature(){settings.mature=!MT();saveSettings();applyRating();settingsSheet();refreshTitle()},
  dayTap,cheatRun(){const i=$('#cheat-in');if(i)runCheat(i.value)},cheatFill(c){cheatSheet(c);setTimeout(()=>{const i=$('#cheat-in');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},50)},
  quickWash(){const a=Math.min(S.dirty,louLeft());if(a<10)return;const got=Math.round(a*.6);S.dirty-=a;S.clean+=got;S.lou=(S.lou||0)+a;sfx('cash');floatAt('+'+money(got)+' clean','clean');lastResult={good:true,icon:'dice',t:`Lou washed ${money(a)}`,d:`You get ${money(got)} clean. Lou keeps the rest.`};commit()}
@@ -3182,13 +3539,15 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 window.__back=()=>{
   if(DQ){dlgTap();return true}
   if(fight)return true;
+  if(DG)return true;
+  if(CN&&!$('#modal-root').innerHTML){ACT.clubLeave();return true}
   if(MG){ACT.mgSkip();return true}
   if(cz.bj&&cz.bj.state==='play')return true;
   if($('#modal-root').innerHTML){if($('.phone'))ACT.paperDone();else{editing=false;closeModal();render()}return true}
   if(!$('#create').hidden){ACT.toTitle();return true}
   if(S&&!$('#game').hidden&&tab!=='streets'&&!S.jail){ACT.tab('streets');return true}
   return false};
-window.__g2c={get S(){return S},get DQ(){return DQ},get fight(){return fight},ACT,crimeChance,get CRIMES(){return crimesFor()},DISTRICTS,maxHp,pAtk,netWorth,isOpen,canPay,washCap};
+window.__g2c={get S(){return S},get CN(){return CN},clubProjection,get DQ(){return DQ},get fight(){return fight},ACT,crimeChance,get CRIMES(){return crimesFor()},DISTRICTS,maxHp,pAtk,netWorth,isOpen,canPay,washCap};
 })();
 </script>
 
